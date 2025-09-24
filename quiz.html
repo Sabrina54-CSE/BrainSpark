@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Math Quiz-BrainSpark</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="h-screen w-screen flex items-center justify-center text-white font-sans overflow-hidden">
+  <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover -z-10">
+    <source src="Image/0_Mathematics_Physics_3840x2160.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="absolute inset-0 bg-black/60 -z-10"></div>
+  <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-purple-400/40 p-8 animate-fadeIn">
+    <h1 class="text-4xl font-bold text-center text-purple-300 mb-8 drop-shadow-md">
+      Math Quiz
+    </h1>
+        <div id="username-box" class="mb-6 text-center">
+      <input id="username" type="text" placeholder="Enter your name" class="px-4 py-2 rounded-lg text-black w-3/4">
+      <button onclick="startQuiz()" class="mt-3 px-5 py-2 bg-purple-500 hover:bg-purple-400 rounded-lg">Start Quiz</button>
+    </div>
+    <div id="quiz-box" class="space-y-6 hidden"></div>
+        <div class="flex justify-between mt-8 hidden" id="nav-btns">
+      <button id="prev-btn" class="px-5 py-3 bg-purple-500 hover:bg-purple-400 text-white rounded-lg shadow-md transition disabled:opacity-40 disabled:cursor-not-allowed">
+        Previous
+      </button>
+      <button id="next-btn" class="px-5 py-3 bg-purple-500 hover:bg-purple-400 text-white rounded-lg shadow-md transition">
+        Next
+      </button>
+    </div>
+  </div>
+  <script src="quiz.js"></script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 1s ease forwards;
+    }
+  </style>
+</body>
+</html>

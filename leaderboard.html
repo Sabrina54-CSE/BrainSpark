@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="relative flex items-center justify-center min-h-screen text-white overflow-hidden">
+  <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover -z-10 brightness-50">
+    <source src="Image/0_Mathematics_Physics_3840x2160.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="w-11/12 max-w-2xl bg-black/70 backdrop-blur-md rounded-2xl shadow-2xl p-6 text-center relative z-10">
+    <h1 class="text-3xl md:text-4xl font-bold text-teal-300 mb-6">Leaderboard</h1>
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-center">
+        <thead>
+          <tr class="bg-teal-600 text-white uppercase text-sm md:text-base">
+            <th class="p-3">Rank</th>
+            <th class="p-3">Username</th>
+            <th class="p-3">Score</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+    </div>
+    <div class="mt-6">
+      <a href="quiz.html" class="px-6 py-2 bg-teal-400 rounded-full font-bold text-black hover:text-white hover:bg-yellow-400 transition">Back to Quiz</a>
+    </div>
+  </div>
+  <script>
+    const tbody = document.getElementById("leaderboard-body");
+    let leaderboard = JSON.parse(localStorage.getItem("leaderboard") || "[]");
+    leaderboard.sort((a, b) => b.score - a.score);
+    leaderboard.forEach((entry, i) => {
+      const tr = document.createElement("tr");
+      tr.className = "bg-white/10 hover:bg-white/20 transition transform hover:scale-105";
+      tr.innerHTML = `<td class="p-3 font-bold">${i + 1}</td>
+                      <td class="p-3">${entry.name}</td>
+                      <td class="p-3">${entry.score}</td>`;
+      tbody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>
